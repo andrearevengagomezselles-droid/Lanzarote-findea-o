@@ -3,196 +3,469 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanzarote - Itinerario de Viaje</title>
-    <!-- Carga de Tailwind CSS (CDN) -->
+    <title>Lanzarote Fin de Año | Trip de Amigas 2025</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
     <style>
-        /* Importar fuente Inter */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        /* --- ESTILOS GENERALES --- */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f7fafc; /* Fondo gris claro */
+            background-color: #fcfbf9;
+            color: #44403c;
+            scroll-behavior: smooth;
         }
-        /* Estilo para el encabezado con imagen de fondo */
-        .header-bg {
-            background-color: #2c3e50;
-            /* IMAGEN REAL: Caldera de los Cuervos (Lanzarote) */
-            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Caldera_de_los_Cuervos_-_Lanzarote.jpg/1920px-Caldera_de_los_Cuervos_-_Lanzarote.jpg');
-            background-size: cover;
-            background-position: center 30%;
-            height: 250px;
-            position: relative;
+        
+        /* Fuente divertida para frases clave */
+        .fun-font {
+            font-family: 'Permanent Marker', cursive;
         }
-        /* Estilo general de las tarjetas de día */
-        .day-card {
-            background-color: white;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-        /* Efecto al pasar el ratón */
-        .day-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-        }
-        /* Estilo para las imágenes de portada de las tarjetas */
-        .image-cover {
-            height: 150px;
+
+        /* Colores Temáticos: Lava y Arena */
+        .bg-lava { background-color: #b91c1c; } /* Rojo Volcánico */
+        .text-lava { color: #b91c1c; }
+        .text-sand { color: #d97706; } /* Naranja/Ámbar */
+        .bg-dark-rock { background-color: #1c1917; } /* Roca Oscura */
+
+        /* --- HERO SECTION (PORTADA) --- */
+        .hero-section {
+            min-height: 100vh;
             background-size: cover;
             background-position: center;
+            position: relative;
+            /* IMAGEN DE FONDO CORREGIDA A HTTPS REALISTA */
+            background-image: url('https://images.unsplash.com/photo-1627932824905-1811e54c861e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=1920&h=1080');
         }
-        /* Sombra para el título principal */
-        .title-shadow {
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        
+        /* Degradado para mejorar legibilidad del texto en portada */
+        .hero-overlay {
+            background: linear-gradient(to top, rgba(28, 25, 23, 0.9) 0%, rgba(28, 25, 23, 0.4) 50%, rgba(185, 28, 28, 0.2) 100%);
         }
-        /* Sombra sutil para las tarjetas */
+
+        /* --- COMPONENTES --- */
+        section {
+            padding-top: 4rem;
+            margin-top: -4rem; 
+        }
+
         .card-shadow {
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
         }
+        .card-shadow:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Loader para imágenes (Ya no es necesario, pero lo mantenemos oculto) */
+        .loader { display: none; }
+
+        /* Icono de acordeón */
+        .accordion-icon { transition: transform 0.3s ease; }
+        .accordion-button[aria-expanded="true"] .accordion-icon { transform: rotate(180deg); }
     </style>
 </head>
-<body class="min-h-screen">
+<body class="antialiased">
 
-    <!-- Sección de Encabezado -->
-    <header class="header-bg shadow-lg">
-        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-            <h1 class="text-5xl md:text-6xl font-extrabold text-white title-shadow tracking-tight">
-                Lanzarote 2025/2026
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-rock text-white shadow-xl backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#portada" class="text-xl font-bold tracking-wider text-sand hover:text-white transition">
+                    LZT 2025 <span class="text-xs ml-1 opacity-70">| Amigas Edition</span>
+                </a>
+                
+                <div class="hidden md:flex space-x-6">
+                    <a href="#portada" class="hover:text-sand transition">Inicio</a>
+                    <a href="#alojamiento" class="hover:text-sand transition">Logística</a>
+                    <a href="#itinerario" class="hover:text-sand transition">Itinerario</a>
+                    <a href="#ubicaciones" class="bg-lava hover:bg-red-700 px-4 py-1 rounded-full transition">Mapas y Reservas</a>
+                </div>
+
+                <button id="mobile-menu-button" class="md:hidden p-2 text-gray-300 hover:text-white">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-rock px-4 pb-4">
+            <a href="#portada" class="block py-2 hover:text-sand">Inicio</a>
+            <a href="#alojamiento" class="block py-2 hover:text-sand">Logística</a>
+            <a href="#itinerario" class="block py-2 hover:text-sand">Itinerario</a>
+            <a href="#ubicaciones" class="block py-2 text-lava font-bold">Mapas y Reservas</a>
+        </div>
+    </nav>
+
+    <header id="portada" class="hero-section flex items-end pb-12 md:pb-32 justify-center text-white relative">
+        <div class="absolute inset-0 hero-overlay"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <p class="fun-font text-xl md:text-4xl text-amber-400 mb-4 transform -rotate-2">
+                "Operación Fin de Año: 6 Amigas vs. El Volcán"
+            </p>
+            
+            <h1 class="text-5xl md:text-8xl font-black tracking-tighter mb-6 leading-tight">
+                LANZAROTE <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500">2025</span>
             </h1>
+
+            <div class="bg-black/30 backdrop-blur-sm p-4 md:p-6 rounded-2xl border border-white/10 mb-8 mx-auto max-w-2xl">
+                <p class="text-base md:text-xl font-light leading-relaxed text-gray-100">
+                    6 amigas, 7 días y una isla increíble. Nos escapamos del frío para despedir el año entre las olas de <span class="font-bold text-amber-300">Famara</span>, paisajes de Marte y copas de vino volcánico.
+                </p>
+            </div>
+
+            <a href="#itinerario" class="group bg-amber-400 text-dark-rock font-bold py-3 px-6 md:px-8 rounded-full shadow-lg hover:bg-amber-500 transition-all duration-300 inline-flex items-center text-sm md:text-base">
+                Ver el Planazo
+                <svg class="w-5 h-5 ml-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </a>
         </div>
     </header>
 
-    <!-- Contenido Principal - Grid de Días -->
-    <main class="container mx-auto p-4 sm:p-6 lg:p-8 mt-[-50px]">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- Card 1: 30 de Diciembre (Llegada) -->
-            <div class="day-card rounded-xl overflow-hidden card-shadow">
-                <!-- Imagen de Madrid (punto de partida) -->
-                <div class="image-cover" style="background-image: url('https://c02.purpledshub.com/images/guides-pages/madrid-guide-v2.jpg?width=1024&height=576&fit=crop&quality=60&auto=webp');">
-                </div>
-                <div class="p-6">
-                    <div class="flex items-center mb-3">
-                        <span class="bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 1</span>
-                        <h2 class="ml-3 text-xl font-bold text-gray-800">30 de Diciembre</h2>
-                    </div>
-                    <p class="text-sm text-gray-600 mb-2">Llegada</p>
-                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
-                        <li>Vuelo Madrid - Lanzarote (Ryanair 22:55)</li>
-                        <li>Alquiler de coches</li>
-                        <li>Alojamiento y descanso</li>
-                    </ul>
-                </div>
+    <section id="alojamiento" class="py-16 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="text-lava font-bold tracking-widest uppercase text-sm">Nuestra Base</span>
+                <h2 class="text-3xl md:text-4xl font-black text-sand mt-2">La Casa & Los Vuelos ✈️</h2>
             </div>
 
-            <!-- Card 2: 31 de Diciembre (FIN DE AÑO) -->
-            <div class="day-card rounded-xl overflow-hidden card-shadow">
-                <!-- IMAGEN REAL: Playa de Papagayo, Lanzarote -->
-                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Playa_de_Papagayo%2C_Lanzarote.jpg/1024px-Playa_de_Papagayo%2C_Lanzarote.jpg');">
-                </div>
-                <div class="p-6">
-                    <div class="flex items-center mb-3">
-                        <span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 2</span>
-                        <h2 class="ml-3 text-xl font-bold text-gray-800">31 de Diciembre (Nochevieja)</h2>
+            <div class="grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-5 bg-fcfbf9 rounded-2xl p-6 md:p-8 card-shadow border border-stone-100 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">🏠 Pico Partido Villa (Yaiza)</h3>
+                        <p class="text-gray-600 mb-6 text-sm md:text-base">Nuestro refugio de paz. Piscina privada (¡para las valientes!), barbacoa y vistas a los volcanes. Situación estratégica cerca de Timanfaya.</p>
+                        <ul class="space-y-2 mb-6 text-gray-700 text-sm">
+                            <li class="flex items-center">✨ 4 Habitaciones dobles</li>
+                            <li class="flex items-center">🌊 Piscina Privada</li>
+                            <li class="flex items-center">🔥 Zona Chill-out & BBQ</li>
+                        </ul>
                     </div>
-                    <p class="text-sm text-gray-600 mb-2 font-semibold text-red-600">Plan de Fin de Año 🔥</p>
-                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
-                        <li>Playa todo el día (Famara o Papagayo)</li>
-                        <li>Comida en chiringuito</li>
-                        <li><span class="font-semibold">Puesta de sol en El Chupadero</span></li>
-                        <li>Cena y Fiesta (Bares en Famara, Playa San Juan, Cueva)</li>
-                    </ul>
+                    <div class="mt-6 rounded-xl overflow-hidden h-40 md:h-48 relative bg-gray-200">
+                        <img id="villa-img" src="https://images.unsplash.com/photo-1549419163-9556216a9a6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" 
+                             alt="Villa con piscina" class="w-full h-full object-cover">
+                    </div>
                 </div>
-            </div>
 
-            <!-- Card 3: 01 de Enero (Año Nuevo) -->
-            <div class="day-card rounded-xl overflow-hidden card-shadow">
-                <!-- IMAGEN REAL: Playa de Famara con olas, Lanzarote -->
-                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Playa_de_Famara_03.jpg/1024px-Playa_de_Famara_03.jpg');">
-                </div>
-                <div class="p-6">
-                    <div class="flex items-center mb-3">
-                        <span class="bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 3</span>
-                        <h2 class="ml-3 text-xl font-bold text-gray-800">01 de Enero (Año Nuevo)</h2>
+                <div class="md:col-span-7 space-y-6">
+                    
+                    <div class="bg-stone-100 rounded-2xl p-6">
+                        <h4 class="font-bold text-gray-800 mb-4 text-xl flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-lava" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                            Vuelos de IDA (Llegadas)
+                        </h4>
+                        
+                        <div class="space-y-4 text-sm md:text-base">
+                            <div class="border-b border-gray-200 pb-2">
+                                <p class="font-bold text-gray-900">30/12/2025: <span class="text-lava">15:45 - 17:30</span></p>
+                                <p class="text-gray-700">Iberia - Madrid → Lanzarote <span class="font-semibold">(Marina V.)</span></p>
+                            </div>
+                            <div class="border-b border-gray-200 pb-2">
+                                <p class="font-bold text-gray-900">30/12/2025: <span class="text-lava">19:25 - 20:25</span></p>
+                                <p class="text-gray-700">Ryanair - Sevilla → Lanzarote <span class="font-semibold">(Marina L.)</span></p>
+                            </div>
+                            <div class="border-b border-gray-200 pb-2">
+                                <p class="font-bold text-gray-900">30/12/2025: <span class="text-lava">21:20 - 22:55</span></p>
+                                <p class="text-gray-700">Ryanair - Madrid → Lanzarote <span class="font-semibold">(Marta y Andrea)</span></p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">31/12/2025: <span class="text-lava">06:10 - 07:45</span></p>
+                                <p class="text-gray-700">Ryanair - Madrid → Lanzarote <span class="font-semibold">(Belén)</span></p>
+                            </div>
+                        </div>
                     </div>
-                    <p class="text-sm text-gray-600 mb-2">Recuperación y Surf</p>
-                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
-                        <li>Playa en Famara (Clase de Surf)</li>
-                        <li>Comida en Las Dunas Famara (Reserva 15h)</li>
-                        <li>Cena Casa Morelino (Reserva 21h)</li>
-                    </ul>
-                </div>
-            </div>
 
-            <!-- Card 4: 02 de Enero (Timanfaya) -->
-            <div class="day-card rounded-xl overflow-hidden card-shadow">
-                <!-- IMAGEN REAL: Parque Nacional de Timanfaya (Ruta de Tremesana) -->
-                <div class="image-cover" style="background-image: url('https://www.gobiernodecanarias.org/parquesnacionales/timanfaya/galeria/Fondo-de-escritorio_TIMANFAYA_30.jpg');">
-                </div>
-                <div class="p-6">
-                    <div class="flex items-center mb-3">
-                        <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 4</span>
-                        <h2 class="ml-3 text-xl font-bold text-gray-800">02 de Enero</h2>
+                    <div class="bg-stone-100 rounded-2xl p-6">
+                        <h4 class="font-bold text-gray-800 mb-4 text-xl flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-lava" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"></path></svg>
+                            Vuelos de VUELTA (Salidas)
+                        </h4>
+                         <div class="space-y-4 text-sm md:text-base">
+                            <div class="border-b border-gray-200 pb-2">
+                                <p class="font-bold text-gray-900">04/01/2026: <span class="text-lava">07:10 - 10:45</span></p>
+                                <p class="text-gray-700">Ryanair - Lanzarote → Madrid <span class="font-semibold">(Marina V.)</span></p>
+                            </div>
+                            <div class="border-b border-gray-200 pb-2">
+                                <p class="font-bold text-gray-900">05/01/2026: <span class="text-lava">09:10 - 12:10</span></p>
+                                <p class="text-gray-700">Ryanair - Lanzarote → Sevilla <span class="font-semibold">(Marina L.)</span></p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">05/01/2026: <span class="text-lava">11:50 - 15:25</span></p>
+                                <p class="text-gray-700">Ryanair - Lanzarote → Madrid <span class="font-semibold">(Belén, Marta, Andrea)</span></p>
+                            </div>
+                        </div>
                     </div>
-                    <p class="text-sm text-gray-600 mb-2 font-semibold">Volcanes y Vinos</p>
-                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
-                        <li><span class="font-semibold">Ruta de Tremesana</span> (3h, 9h-12h approx.)</li>
-                        <li>Cata de vinos El Grifo (15h)</li>
-                        <li>Cena Bodega de Santiago (Reserva 20:30h)</li>
-                    </ul>
-                    <a href="https://www.gobiernodecanarias.org/parquesnacionales/timanfaya/visita/rutas/ruta_tremesana/" target="_blank" class="text-xs text-green-600 hover:text-green-700 mt-2 inline-block font-medium">
-                        Ver detalles de la ruta
-                    </a>
-                </div>
-            </div>
 
-            <!-- Card 5: 03 de Enero (Surf y Restaurantes) -->
-            <div class="day-card rounded-xl overflow-hidden card-shadow">
-                <!-- IMAGEN REAL: Playa de Famara (más surf) -->
-                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Playa_de_Famara_02.jpg/1024px-Playa_de_Famara_02.jpg');">
-                </div>
-                <div class="p-6">
-                    <div class="flex items-center mb-3">
-                        <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 5</span>
-                        <h2 class="ml-3 text-xl font-bold text-gray-800">03 de Enero</h2>
+                    <div class="bg-stone-100 rounded-2xl p-6">
+                        <h4 class="font-bold text-gray-800 mb-3 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-lava" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                            Coches de Alquiler (CICAR)
+                        </h4>
+                        <div class="text-sm md:text-base space-y-3 text-gray-600">
+                            <div class="flex justify-between border-b border-gray-300 pb-2">
+                                <span>🚗 <strong class="text-gray-900">Coche 1 (Marina V.)</strong></span>
+                                <span class="font-mono font-bold text-gray-800">XGXY2</span>
+                            </div>
+                            <div class="flex justify-between pt-1">
+                                <span>🚗 <strong class="text-gray-900">Coche 2 (Marta)</strong></span>
+                                <span class="font-mono font-bold text-gray-800">A6XYV</span>
+                            </div>
+                            <p class="text-xs italic pt-2">NOTA: Los horarios de recogida/entrega están coordinados con los vuelos de cada conductora.</p>
+                        </div>
                     </div>
-                    <p class="text-sm text-gray-600 mb-2">Más Surf y Gastronomía</p>
-                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
-                        <li>Playa Famara (Clase de Surf)</li>
-                        <li>Comida El Risco (Reservado 15h)</li>
-                        <li>Cena Casa Cristobal (Reservado)</li>
-                    </ul>
                 </div>
             </div>
-
-            <!-- Card 6: 04 de Enero (La Graciosa) -->
-            <div class="day-card rounded-xl overflow-hidden card-shadow">
-                <!-- IMAGEN REAL: La Graciosa, con playa y mar turquesa -->
-                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/La_Graciosa_Lanzarote_Panorama.jpg/1920px-La_Graciosa_Lanzarote_Panorama.jpg');">
-                </div>
-                <div class="p-6">
-                    <div class="flex items-center mb-3">
-                        <span class="bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 6</span>
-                        <h2 class="ml-3 text-xl font-bold text-gray-800">04 de Enero</h2>
-                    </div>
-                    <p class="text-sm text-gray-600 mb-2 font-semibold">Escapada a La Graciosa</p>
-                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
-                        <li>Todo el día en <span class="font-semibold">La Graciosa</span></li>
-                        <li>Alquiler de bicis para excursión a playas</li>
-                        <li>Comer en chiringuito</li>
-                        <li>Vuelta a Lanzarote (17h approx)</li>
-                        <li>Cena Casa Morelino</li>
-                    </ul>
-                </div>
-            </div>
-            
         </div>
-    </main>
+    </section>
 
-    <!-- Sección de Pie de página -->
-    <footer class="mt-8 py-4 bg-gray-200 text-center text-gray-600 text-sm rounded-t-lg">
-        <p>¡Disfruta de tu viaje a Lanzarote!</p>
-        <p>Powered by Tailwind CSS</p>
+    <section id="itinerario" class="py-16 md:py-20 bg-stone-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-12">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-900">🗺️ El Plan Día a Día</h2>
+                <p class="text-gray-500 mt-2 text-sm md:text-base">Haz clic para ver los detalles y fotos</p>
+            </div>
+
+            <div class="space-y-4" id="accordion-container">
+                
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden accordion-item">
+                    <button class="w-full px-4 py-4 flex items-center justify-between bg-white hover:bg-gray-50 transition accordion-button" aria-expanded="false">
+                        <div class="flex items-center">
+                            <div class="bg-gray-200 text-gray-700 font-bold rounded-lg w-10 h-10 md:w-12 md:h-12 flex items-center justify-center mr-3 md:mr-4 text-lg md:text-xl">30</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-base md:text-lg text-gray-800">Llegada & Aterrizaje</h3>
+                                <p class="text-xs md:text-sm text-gray-500">Vuelos escalonados hasta las 22:55h</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-400 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-4 md:px-6 pb-4 md:pb-6 pt-2 border-t border-gray-100 accordion-content">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                            <li><strong class="font-semibold">Logística:</strong> Recogida de coches y traslado a la Villa.</li>
+                            <li>Check-in en Pico Partido Villa.</li>
+                            <li>Compra de supervivencia y cena tranquila en la Villa.</li>
+                        </ul>
+                        <img id="img-d1" src="https://images.unsplash.com/photo-1579294246416-92c2e00a30b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 md:h-48 object-cover rounded-lg bg-gray-200 mt-4" alt="Paisaje Lanzarote">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden accordion-item border-l-4 border-amber-400">
+                    <button class="w-full px-4 py-4 flex items-center justify-between bg-white hover:bg-gray-50 transition accordion-button" aria-expanded="false">
+                        <div class="flex items-center">
+                            <div class="bg-amber-100 text-amber-700 font-bold rounded-lg w-10 h-10 md:w-12 md:h-12 flex items-center justify-center mr-3 md:mr-4 text-lg md:text-xl">31</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-base md:text-lg text-gray-800">¡NOCHEVIEJA! 🍇🥂</h3>
+                                <p class="text-xs md:text-sm text-gray-500">Playa, Puesta de Sol & Fiesta</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-400 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-4 md:px-6 pb-4 md:pb-6 pt-2 border-t border-gray-100 accordion-content">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                            <li><strong class="font-semibold">Mañana/Mediodía:</strong> Playa todo el día (Famara o Papagayo).</li>
+                            <li><strong class="font-semibold">Comida:</strong> Chiringuito cerca de la playa.</li>
+                            <li><strong class="font-semibold">Tarde:</strong> Puesta de sol en El Chupadero (Viñedos).</li>
+                            <li><strong class="font-semibold">Noche:</strong> Cena en la Villa y plan FIN DE AÑO (Bares en Famara o fiesta).</li>
+                        </ul>
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <img id="img-d2-1" src="https://images.unsplash.com/photo-1548011281-2287c8d92cc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 object-cover rounded-lg bg-gray-200" alt="Famara Surf">
+                            <img id="img-d2-2" src="https://images.unsplash.com/photo-1627933100236-074cc829a212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 object-cover rounded-lg bg-gray-200" alt="La Geria">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden accordion-item">
+                    <button class="w-full px-4 py-4 flex items-center justify-between bg-white hover:bg-gray-50 transition accordion-button" aria-expanded="false">
+                        <div class="flex items-center">
+                            <div class="bg-gray-200 text-gray-700 font-bold rounded-lg w-10 h-10 md:w-12 md:h-12 flex items-center justify-center mr-3 md:mr-4 text-lg md:text-xl">01</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-base md:text-lg text-gray-800">Año Nuevo & Surf 🏄‍♀️</h3>
+                                <p class="text-xs md:text-sm text-gray-500">Las Dunas y Casa Morelino</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-400 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-4 md:px-6 pb-4 md:pb-6 pt-2 border-t border-gray-100 accordion-content">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                            <li><strong class="font-semibold">Mañana:</strong> Playa todo el día en Famara (Clase de surf).</li>
+                            <li><strong class="font-semibold">Comida:</strong> Las Dunas Famara (Reserva a las 15:00h).</li>
+                            <li><strong class="font-semibold">Cena:</strong> Casa Morelino (Sobre las 21:00h).</li>
+                        </ul>
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <img id="img-d3-1" src="https://images.unsplash.com/photo-1598515053158-7510d9370002?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 object-cover rounded-lg bg-gray-200" alt="Papas Arrugadas">
+                            <img id="img-d3-2" src="https://images.unsplash.com/photo-1627932811466-9e63e262174f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 object-cover rounded-lg bg-gray-200" alt="Famara">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden accordion-item border-l-4 border-red-500">
+                    <button class="w-full px-4 py-4 flex items-center justify-between bg-white hover:bg-gray-50 transition accordion-button" aria-expanded="false">
+                        <div class="flex items-center">
+                            <div class="bg-red-100 text-red-700 font-bold rounded-lg w-10 h-10 md:w-12 md:h-12 flex items-center justify-center mr-3 md:mr-4 text-lg md:text-xl">02</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-base md:text-lg text-gray-800">Volcanes & Vino 🌋🍷</h3>
+                                <p class="text-xs md:text-sm text-gray-500">Ruta Tremesana, Cata El Grifo y Bodega de Santiago</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-400 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-4 md:px-6 pb-4 md:pb-6 pt-2 border-t border-gray-100 accordion-content">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                            <li><strong class="font-semibold">Mañana:</strong> Excursión Ruta de Tremesana (9:00 a 12:00h).</li>
+                            <li><strong class="font-semibold">Tarde:</strong> Cata de vinos en El Grifo (Sobre las 15:00h).</li>
+                            <li><strong class="font-semibold">Cena:</strong> Bodega de Santiago (Reserva a las 20:30h).</li>
+                        </ul>
+                        <img id="img-d4" src="https://images.unsplash.com/photo-1596205898869-2313620921fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 md:h-48 object-cover rounded-lg bg-gray-200 mt-4" alt="Timanfaya">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden accordion-item">
+                    <button class="w-full px-4 py-4 flex items-center justify-between bg-white hover:bg-gray-50 transition accordion-button" aria-expanded="false">
+                        <div class="flex items-center">
+                            <div class="bg-gray-200 text-gray-700 font-bold rounded-lg w-10 h-10 md:w-12 md:h-12 flex items-center justify-center mr-3 md:mr-4 text-lg md:text-xl">03</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-base md:text-lg text-gray-800">Gastro-Relax & César Manrique</h3>
+                                <p class="text-xs md:text-sm text-gray-500">El Risco, Jameos y Casa Cristóbal</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-400 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-4 md:px-6 pb-4 md:pb-6 pt-2 border-t border-gray-100 accordion-content">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                            <li><strong class="font-semibold">Mañana:</strong> Playa todo el día en Famara (Clase de surf).</li>
+                            <li><strong class="font-semibold">Comida:</strong> El Risco en Famara (Reservado a las 15:00h).</li>
+                            <li><strong class="font-semibold">Tarde:</strong> Tarde libre para visitar Jameos del Agua o Cueva de los Verdes.</li>
+                            <li><strong class="font-semibold">Cena:</strong> Casa Cristobal.</li>
+                        </ul>
+                        <img id="img-d5" src="https://images.unsplash.com/photo-1587392095941-e94553b47f87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 md:h-48 object-cover rounded-lg bg-gray-200 mt-4" alt="Restaurante El Risco">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden accordion-item border-l-4 border-blue-400">
+                    <button class="w-full px-4 py-4 flex items-center justify-between bg-white hover:bg-gray-50 transition accordion-button" aria-expanded="false">
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 text-blue-700 font-bold rounded-lg w-10 h-10 md:w-12 md:h-12 flex items-center justify-center mr-3 md:mr-4 text-lg md:text-xl">04</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-base md:text-lg text-gray-800">La Graciosa 🏝️</h3>
+                                <p class="text-xs md:text-sm text-gray-500">Excursión de día completo y cena de despedida</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-400 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-4 md:px-6 pb-4 md:pb-6 pt-2 border-t border-gray-100 accordion-content">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm">
+                            <li><strong class="font-semibold">Día Completo:</strong> Ferry desde Órzola. Alquiler de bicis.</li>
+                            <li>Comida en un chiringuito de La Graciosa.</li>
+                            <li>Vuelta a Lanzarote sobre las 17:00h.</li>
+                            <li><strong class="font-semibold">Cena:</strong> Cena de Despedida.</li>
+                        </ul>
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <img id="img-d6-1" src="https://images.unsplash.com/photo-1627932824905-1811e54c861e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 object-cover rounded-lg bg-gray-200" alt="La Graciosa Playa">
+                            <img id="img-d6-2" src="https://images.unsplash.com/photo-1627933100236-074cc829a212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 object-cover rounded-lg bg-gray-200" alt="Caleta de Sebo">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden accordion-item">
+                    <button class="w-full px-4 py-4 flex items-center justify-between bg-white hover:bg-gray-50 transition accordion-button" aria-expanded="false">
+                        <div class="flex items-center">
+                            <div class="bg-gray-200 text-gray-700 font-bold rounded-lg w-10 h-10 md:w-12 md:h-12 flex items-center justify-center mr-3 md:mr-4 text-lg md:text-xl">05</div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-base md:text-lg text-gray-800">La Despedida</h3>
+                                <p class="text-xs md:text-sm text-gray-500">Vuelos de vuelta escalonados</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-gray-400 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="hidden px-4 md:px-6 pb-4 md:pb-6 pt-2 border-t border-gray-100 accordion-content">
+                        <p class="text-gray-600 mb-4 text-sm">Último desayuno, limpieza villa y al aeropuerto. ¡Hasta la próxima!</p>
+                        <img id="img-d7" src="https://images.unsplash.com/photo-1596700813728-6a56e6d1c810?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzAwOmNodW1iZm90b19zZWtyZXRfMTc5OTkxNzo6MzA0MjoxMDAw&ixlib=rb-4.0.3&q=80&w=600&h=400" class="w-full h-32 md:h-48 object-cover rounded-lg bg-gray-200 mt-4" alt="Avión">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicaciones" class="py-16 md:py-20 bg-dark-rock text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-amber-500 mb-8 md:mb-10 text-center">📍 Links Salvavidas</h2>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                
+                <a href="https://www.google.com/maps/search/Pico+Partido+Villa+Yaiza+Lanzarote" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 hover:border-amber-500 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2 group-hover:text-amber-400">🏠 Ubicación Villa</h3>
+                    <p class="text-xs md:text-sm text-gray-400">Mapa directo a la casa en Yaiza.</p>
+                </a>
+
+                <a href="https://www.google.com/maps/search/Restaurante+Las+Dunas+Famara" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2">🍽️ Mapa: Dunas de Famara</h3>
+                    <p class="text-xs md:text-sm text-gray-400">Restaurante en Famara.</p>
+                </a>
+
+                <a href="https://www.google.com/maps/search/Bodegas+El+Grifo+Lanzarote" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2">🍷 Mapa: Bodegas El Grifo</h3>
+                    <p class="text-xs md:text-sm text-gray-400">San Bartolomé.</p>
+                </a>
+
+                <a href="https://www.gobiernodecanarias.org/parquesnacionales/timanfaya/visita/rutas/ruta_tremesana/" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 hover:border-red-500 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2 group-hover:text-red-400">🌋 Reserva Timanfaya</h3>
+                    <p class="text-xs md:text-sm text-gray-400">Web oficial ruta Tremesana (Obligatorio reservar)</p>
+                </a>
+
+                <a href="https://www.lineasromero.com/ferry-la-graciosa" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 hover:border-blue-400 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2 group-hover:text-blue-300">🚢 Ferry La Graciosa</h3>
+                    <p class="text-xs md:text-sm text-gray-400">Horarios y compra de tickets (Órzola).</p>
+                </a>
+                
+                <a href="https://www.google.com/maps/search/Restaurante+El+Risco+Famara" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2">🍽️ Mapa: El Risco</h3>
+                    <p class="text-xs md:text-sm text-gray-400">Famara</p>
+                </a>
+
+                <a href="https://www.google.com/maps/search/Casa+Morelino+Lanzarote" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2">🍽️ Mapa: Casa Morelino</h3>
+                    <p class="text-xs md:text-sm text-gray-400">Restaurante</p>
+                </a>
+
+                <a href="https://www.google.com/maps/search/Bodega+de+Santiago+Yaiza" target="_blank" class="block bg-stone-800 p-4 md:p-6 rounded-xl hover:bg-stone-700 transition border border-stone-700 group">
+                    <h3 class="font-bold text-base md:text-lg mb-1 md:mb-2">🍷 Mapa: Bodega Santiago</h3>
+                    <p class="text-xs md:text-sm text-gray-400">Yaiza</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-stone-500 py-6 md:py-8 text-center text-xs md:text-sm">
+        <p>Hecho para el mejor viaje de amigas de la historia. Lanzarote 2025/2026.</p>
     </footer>
 
+    <script>
+        // Funcionalidad UI
+        document.addEventListener('DOMContentLoaded', () => {
+            // Menú Móvil
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+            // Acordeón (Para los detalles del itinerario)
+            const accordions = document.querySelectorAll('.accordion-button');
+            accordions.forEach(acc => {
+                acc.addEventListener('click', () => {
+                    const content = acc.nextElementSibling;
+                    const isExpanded = acc.getAttribute('aria-expanded') === 'true';
+                    
+                    // Cerrar otros acordeones
+                    document.querySelectorAll('.accordion-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.accordion-button').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+                    if (!isExpanded) {
+                        // Abrir el acordeón seleccionado
+                        content.classList.remove('hidden');
+                        acc.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+            
+            // NOTA: Se ha eliminado el script de carga de imágenes "loadImages"
+            // que estaba causando problemas de contenido mixto (HTTP/HTTPS).
+            // Todas las URL de imágenes ahora son estáticas y usan HTTPS.
+        });
+    </script>
 </body>
 </html>
