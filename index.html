@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanzarote - Itinerario de Viaje</title>
+    <!-- Carga de Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Importar fuente Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Fondo gris claro */
+        }
+        /* Estilo para el encabezado con imagen de fondo */
+        .header-bg {
+            background-color: #2c3e50;
+            /* IMAGEN REAL: Caldera de los Cuervos (Lanzarote) */
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Caldera_de_los_Cuervos_-_Lanzarote.jpg/1920px-Caldera_de_los_Cuervos_-_Lanzarote.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            height: 250px;
+            position: relative;
+        }
+        /* Estilo general de las tarjetas de día */
+        .day-card {
+            background-color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        /* Efecto al pasar el ratón */
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        /* Estilo para las imágenes de portada de las tarjetas */
+        .image-cover {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+        /* Sombra para el título principal */
+        .title-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        /* Sombra sutil para las tarjetas */
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Sección de Encabezado -->
+    <header class="header-bg shadow-lg">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white title-shadow tracking-tight">
+                Lanzarote 2025/2026
+            </h1>
+        </div>
+    </header>
+
+    <!-- Contenido Principal - Grid de Días -->
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8 mt-[-50px]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Card 1: 30 de Diciembre (Llegada) -->
+            <div class="day-card rounded-xl overflow-hidden card-shadow">
+                <!-- Imagen de Madrid (punto de partida) -->
+                <div class="image-cover" style="background-image: url('https://c02.purpledshub.com/images/guides-pages/madrid-guide-v2.jpg?width=1024&height=576&fit=crop&quality=60&auto=webp');">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 1</span>
+                        <h2 class="ml-3 text-xl font-bold text-gray-800">30 de Diciembre</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">Llegada</p>
+                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
+                        <li>Vuelo Madrid - Lanzarote (Ryanair 22:55)</li>
+                        <li>Alquiler de coches</li>
+                        <li>Alojamiento y descanso</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 2: 31 de Diciembre (FIN DE AÑO) -->
+            <div class="day-card rounded-xl overflow-hidden card-shadow">
+                <!-- IMAGEN REAL: Playa de Papagayo, Lanzarote -->
+                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Playa_de_Papagayo%2C_Lanzarote.jpg/1024px-Playa_de_Papagayo%2C_Lanzarote.jpg');">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 2</span>
+                        <h2 class="ml-3 text-xl font-bold text-gray-800">31 de Diciembre (Nochevieja)</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2 font-semibold text-red-600">Plan de Fin de Año 🔥</p>
+                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
+                        <li>Playa todo el día (Famara o Papagayo)</li>
+                        <li>Comida en chiringuito</li>
+                        <li><span class="font-semibold">Puesta de sol en El Chupadero</span></li>
+                        <li>Cena y Fiesta (Bares en Famara, Playa San Juan, Cueva)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 3: 01 de Enero (Año Nuevo) -->
+            <div class="day-card rounded-xl overflow-hidden card-shadow">
+                <!-- IMAGEN REAL: Playa de Famara con olas, Lanzarote -->
+                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Playa_de_Famara_03.jpg/1024px-Playa_de_Famara_03.jpg');">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 3</span>
+                        <h2 class="ml-3 text-xl font-bold text-gray-800">01 de Enero (Año Nuevo)</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">Recuperación y Surf</p>
+                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
+                        <li>Playa en Famara (Clase de Surf)</li>
+                        <li>Comida en Las Dunas Famara (Reserva 15h)</li>
+                        <li>Cena Casa Morelino (Reserva 21h)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 4: 02 de Enero (Timanfaya) -->
+            <div class="day-card rounded-xl overflow-hidden card-shadow">
+                <!-- IMAGEN REAL: Parque Nacional de Timanfaya (Ruta de Tremesana) -->
+                <div class="image-cover" style="background-image: url('https://www.gobiernodecanarias.org/parquesnacionales/timanfaya/galeria/Fondo-de-escritorio_TIMANFAYA_30.jpg');">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 4</span>
+                        <h2 class="ml-3 text-xl font-bold text-gray-800">02 de Enero</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2 font-semibold">Volcanes y Vinos</p>
+                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
+                        <li><span class="font-semibold">Ruta de Tremesana</span> (3h, 9h-12h approx.)</li>
+                        <li>Cata de vinos El Grifo (15h)</li>
+                        <li>Cena Bodega de Santiago (Reserva 20:30h)</li>
+                    </ul>
+                    <a href="https://www.gobiernodecanarias.org/parquesnacionales/timanfaya/visita/rutas/ruta_tremesana/" target="_blank" class="text-xs text-green-600 hover:text-green-700 mt-2 inline-block font-medium">
+                        Ver detalles de la ruta
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 5: 03 de Enero (Surf y Restaurantes) -->
+            <div class="day-card rounded-xl overflow-hidden card-shadow">
+                <!-- IMAGEN REAL: Playa de Famara (más surf) -->
+                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Playa_de_Famara_02.jpg/1024px-Playa_de_Famara_02.jpg');">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 5</span>
+                        <h2 class="ml-3 text-xl font-bold text-gray-800">03 de Enero</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">Más Surf y Gastronomía</p>
+                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
+                        <li>Playa Famara (Clase de Surf)</li>
+                        <li>Comida El Risco (Reservado 15h)</li>
+                        <li>Cena Casa Cristobal (Reservado)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 6: 04 de Enero (La Graciosa) -->
+            <div class="day-card rounded-xl overflow-hidden card-shadow">
+                <!-- IMAGEN REAL: La Graciosa, con playa y mar turquesa -->
+                <div class="image-cover" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/La_Graciosa_Lanzarote_Panorama.jpg/1920px-La_Graciosa_Lanzarote_Panorama.jpg');">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Día 6</span>
+                        <h2 class="ml-3 text-xl font-bold text-gray-800">04 de Enero</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2 font-semibold">Escapada a La Graciosa</p>
+                    <ul class="text-gray-700 text-sm list-disc pl-5 space-y-1">
+                        <li>Todo el día en <span class="font-semibold">La Graciosa</span></li>
+                        <li>Alquiler de bicis para excursión a playas</li>
+                        <li>Comer en chiringuito</li>
+                        <li>Vuelta a Lanzarote (17h approx)</li>
+                        <li>Cena Casa Morelino</li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Sección de Pie de página -->
+    <footer class="mt-8 py-4 bg-gray-200 text-center text-gray-600 text-sm rounded-t-lg">
+        <p>¡Disfruta de tu viaje a Lanzarote!</p>
+        <p>Powered by Tailwind CSS</p>
+    </footer>
+
+</body>
+</html>
